@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, ReferenceLine, ResponsiveContainer, Tooltip,
 } from 'recharts';
@@ -19,6 +19,12 @@ export function HistogramChart({ histogram, outcomes }: Props) {
   const [threshold, setThreshold] = useState<number>(
     () => (domain.min + domain.max) / 2,
   );
+
+  // Recenter the threshold whenever a new run changes the outcome domain.
+  // `domain` is memoized on `histogram`, so this fires once per result, not per render.
+  useEffect(() => {
+    setThreshold((domain.min + domain.max) / 2);
+  }, [domain]);
 
   const data = histogram.map((b) => ({ mid: (b.x0 + b.x1) / 2, count: b.count }));
   const prob = probabilityAbove(outcomes, threshold);
