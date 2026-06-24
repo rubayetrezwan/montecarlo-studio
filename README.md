@@ -1,5 +1,7 @@
 # MonteCarlo Studio
 
+**Live demo: https://rubayetrezwan.github.io/montecarlo-studio/**
+
 A browser-only, general-purpose Monte Carlo simulator. Define uncertain input
 variables, write an output formula, and run up to 100,000 trials entirely in your
 browser — results include a distribution histogram, an interactive probability
@@ -39,18 +41,29 @@ npm run build    # type-check and produce a production build in dist/
 npm run preview  # serve the production build locally
 ```
 
-## Use a live, hosted copy
+## Deploying
 
 The production build is plain static files (`dist/`), so it runs on any static
-host. The repo is configured to work at any URL depth (relative asset paths), so
-no per-host tweaks are needed.
+host. The repo uses relative asset paths, so it works at any URL depth with no
+per-host tweaks.
 
-- **GitHub Pages (zero extra accounts):** push this repo to GitHub, then in
-  **Settings → Pages → Build and deployment**, set **Source: GitHub Actions**.
-  The included workflow (`.github/workflows/deploy.yml`) builds, tests, and deploys
-  on every push to the default branch.
-- **Vercel / Netlify:** import the repo and accept the defaults — build command
-  `npm run build`, output directory `dist`.
+This project is currently published to **GitHub Pages** from the `gh-pages`
+branch (the `dist/` build pushed to that branch). To redeploy after changes:
+
+```bash
+npm run build
+# publish the dist/ folder to the gh-pages branch (e.g. with the `gh-pages` npm
+# package, or by committing dist/ to that branch)
+```
+
+Prefer **automatic** deploys on every push? A ready-to-use GitHub Actions
+workflow lives at `.github/workflows/deploy.yml`. Add it to the repo (pushing a
+workflow file needs a token with the `workflow` scope — `gh auth refresh -s
+workflow` — or add it via the GitHub web UI), then set **Settings → Pages →
+Source: GitHub Actions**.
+
+Or host on **Vercel / Netlify**: import the repo and accept the defaults — build
+command `npm run build`, output directory `dist`.
 
 ## How it works
 
