@@ -1,0 +1,2 @@
+# Normalize line endings so clones are byte-identical across OSes.
+* text=auto eol=lf
