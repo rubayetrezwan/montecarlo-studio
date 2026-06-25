@@ -1,0 +1,17 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repo.
+# (Or create a Static Site manually with the build command and publish path below.)
+services:
+  - type: web
+    name: montecarlo-studio
+    runtime: static
+    # --include=dev ensures Vite/TypeScript (devDependencies) are installed even
+    # if the environment defaults NODE_ENV to production.
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    # Single-page app: serve index.html for any path not matching a static file.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
